@@ -1,0 +1,25 @@
+# Environment files and local secrets (never commit API keys)
+.env
+.env.*
+!.env.example
+
+# Evaluation logs and traces (may contain prompts, tool outputs, and model responses)
+logs/
+*.eval
+sample_logs/*.eval
+
+# Python virtual environments and build caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS metadata
+.DS_Store
+Thumbs.db
