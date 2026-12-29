@@ -1,9 +1,10 @@
 azure-ai-inference==1.0.0b9
-jupyterlab==4.4.5
+jupyterlab==4.7.0
 pandas==2.3.1
-langgraph==0.3.34
-langchain-openai==0.3.16
-sentence-transformers==5.0.0
+langgraph==1.0.10
+langchain-openai==1.1.14
+sentence-transformers==5.7.0
 inspect-ai==0.3.108
-ipywidgets==7.8.1
+ipywidgets==8.1.9
+python-dotenv==1.2.5
 

@@ -90,18 +90,31 @@
     </ul>
   </section>
 <section class="resources">
-  <h2>Resources </h2>
+  <h2>Resources</h2>
   <p>
     All materials for this tutorial can be found in the <a href="https://github.com/SAP-samples/llm-agents-eval-tutorial">tutorial repo</a>.
   </p>
+  <h3>Endpoint &amp; Credential Setup (BYOK / Scoped Workshop Tokens)</h3>
   <p>
-    API key information will be available here at the beginning of the tutorial to follow along with the live code demos. Please paste the following into a .env file in the cloned repository.
-    <li>AZUREAI_OPENAI_API_KEY=</li>
-    <li>AZUREAI_OPENAI_BASE_URL=https://agent-eval-kdd-2025.openai.azure.com</li>
-    <li>AZUREAI_OPENAI_API_VERSION=2024-10-21</li>
-    <li>AZUREAI_DEPLOYMENT="gpt-4o"</li>
+    <strong>Security Notice:</strong> Static shared API keys must <strong>never</strong> be distributed on a public webpage or committed to version control.
+    To run the hands-on notebook, bring your own Azure OpenAI resource (BYOK), or—when running an instructor-led workshop—use short-lived, per-attendee scoped credentials issued through an authenticated workshop API gateway/proxy.
   </p>
+  <p>
+    Prefer setting credentials via OS environment variables or a secret manager (or Azure Managed Identity / <code>DefaultAzureCredential</code> where supported).
+    If you use a local <code>.env</code> file for development, copy <code>.env.example</code> to <code>.env</code>, populate your own values, restrict file permissions (<code>chmod 600 .env</code> on macOS/Linux), and verify <code>.env</code> remains excluded by <code>.gitignore</code>:
   </p>
+  <ul>
+    <li><code>AZUREAI_OPENAI_API_KEY=&lt;your-api-key-or-short-lived-scoped-token&gt;</code></li>
+    <li><code>AZUREAI_OPENAI_BASE_URL=https://&lt;your-resource-name&gt;.openai.azure.com</code></li>
+    <li><code>AZUREAI_OPENAI_API_VERSION=2024-10-21</code></li>
+    <li><code>AZUREAI_DEPLOYMENT=gpt-4o</code></li>
+  </ul>
+  <h3>Operational Safeguards (Rate Limits, Quotas &amp; Privacy)</h3>
+  <ul>
+    <li><strong>Rate Limiting &amp; Quota Protection:</strong> Configure per-user RPM/TPM rate limits, token/request quotas, and hard spending/budget caps on your Azure OpenAI deployment or workshop API gateway (e.g., Azure API Management) to prevent accidental loops or denial-of-service quota exhaustion. The notebook also enforces client-side call-rate, total-call, token, and recursion limits.</li>
+    <li><strong>No Sensitive Data or PII:</strong> Do <strong>not</strong> enter personally identifiable information (PII), credentials, or proprietary/confidential data into tutorial prompts. The notebook includes a pre-send screening guard in addition to this policy.</li>
+    <li><strong>Local Trace Viewer Security:</strong> <code>inspect view</code> is unauthenticated. Always bind it to loopback only (<code>inspect view --host 127.0.0.1 --port 7575</code>) and never expose it on <code>0.0.0.0</code> or commit <code>.eval</code> logs to Git.</li>
+  </ul>
   <p>
     You can also download the tutorial presentation slides here:
     <a href="2025_KDD_Evaluation_and_Benchmarking_of_LLM_Agents.pdf" target="_blank">Download Slides (PDF)</a>.

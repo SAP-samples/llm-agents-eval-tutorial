@@ -50,6 +50,39 @@ This tutorial is designed for applied and industry data scientists, machine lear
 
 ---
 
+## 🔐 Setup & Security Best Practices
+
+### 1. Install Dependencies
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 2. Configure Credentials Safely (BYOK / Scoped Workshop Tokens)
+
+- **Do not share static API keys publicly.** Use your own Azure OpenAI deployment (Bring Your Own Key) or, for instructor-led workshops, issue short-lived, per-attendee scoped tokens behind an authenticated workshop API gateway/proxy.
+- Prefer OS environment variables, a secret manager, or Azure Managed Identity over plaintext files.
+- If using a local `.env` file, copy `.env.example` to `.env`, set your values, restrict permissions (`chmod 600 .env` on macOS/Linux), and never commit `.env` (it is ignored via `.gitignore`).
+
+### 3. Rate Limiting, Quotas & Data Privacy
+
+- **Prevent Quota Exhaustion:** Enforce per-attendee RPM/TPM rate limits, token quotas, and budget caps on your Azure OpenAI endpoint or API gateway (e.g., Azure API Management). The notebook also enforces client-side rate limits, session call budgets, `max_tokens`, timeouts, and agent recursion limits.
+- **Do Not Send Sensitive Data or PII:** Never submit confidential, proprietary, or personally identifiable information (PII) to cloud LLM endpoints. The notebook includes an automated pre-send PII/secret screening check before invoking the LLM.
+
+### 4. Secure Local Evaluation Log Viewing
+
+Inspect AI `.eval` logs are unencrypted and contain full prompt and tool-call traces; `logs/` and `*.eval` are gitignored and should never be committed to a public repository. When inspecting results locally, always bind `inspect view` exclusively to loopback (`127.0.0.1`):
+
+```bash
+inspect view --host 127.0.0.1 --port 7575
+```
+
+Never bind `inspect view` to `0.0.0.0` or expose port `7575` on an untrusted network, as it does not provide authentication.
+
+---
+
 ## 👩‍💻 Authors
 
 - **Mahmoud Mohammadi** — SAP Labs 
